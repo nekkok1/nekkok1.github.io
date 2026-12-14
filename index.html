@@ -77,9 +77,10 @@ async function loadSolutionRepos(){
  const results=await Promise.all(solutionRepos.map(async repo=>{
   const url='https://api.github.com/repos/nekkok1/'+repo.name;
   try{
-   const [metaRes,treeRes]=await Promise.all([fetch(url),fetch(url+'/git/trees/HEAD?recursive=1')]);
+   const metaRes=await fetch(url);
    if(!metaRes.ok)throw new Error('GitHub API '+metaRes.status);
    const meta=await metaRes.json();let files=[];
+   const treeRes=await fetch(url+'/git/trees/'+encodeURIComponent(meta.default_branch)+'?recursive=1');
    if(treeRes.ok){const tree=await treeRes.json();files=(tree.tree||[]).filter(item=>item.type==='blob'&&!['README.md','LICENSE'].includes(item.path)&&!item.path.startsWith('.'))}
    return {repo,meta,files,error:null};
   }catch(error){return {repo,meta:null,files:[],error:error.message}}
