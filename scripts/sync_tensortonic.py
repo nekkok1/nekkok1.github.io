@@ -72,8 +72,14 @@ def fallback_title(slug: str) -> str:
 
 
 def collect_solves() -> list[dict[str, str]]:
+    """Collect one activity record per problem per calendar day.
+
+    A problem may be solved again on a later day. Keep those later activity
+    dates so the heatmap and streak calculation do not lose them, while the
+    frontend counts unique problem slugs for the lifetime solved total.
+    """
     titles = read_problem_titles()
-    by_slug: dict[str, dict[str, str]] = {}
+    by_slug_and_date: dict[tuple[str, str], dict[str, str]] = {}
     page = 1
 
     while True:
@@ -84,7 +90,7 @@ def collect_solves() -> list[dict[str, str]]:
 
         for item in commits:
             message = (item.get("commit", {}).get("message") or "").splitlines()[0].strip()
-            match = re.fullmatch(r"Solve\s+([a-z0-9][a-z0-9-]*)", message, flags=re.IGNORECASE)
+            match = re.fullmatch(r"Solve\\s+([a-z0-9][a-z0-9-]*)", message, flags=re.IGNORECASE)
             if not match:
                 continue
 
@@ -103,22 +109,24 @@ def collect_solves() -> list[dict[str, str]]:
             record = {
                 "date": activity_date,
                 "platform": "TensorTonic",
+                "slug": slug,
                 "title": title,
                 "topic": "other",
                 "url": problem_url,
             }
 
-            # A problem counts once: keep its earliest solution commit.
-            previous = by_slug.get(slug)
-            if previous is None or activity_date < previous["date"]:
-                by_slug[slug] = record
+            # Ignore duplicate commits for the same problem on the same day,
+            # but preserve a later solve of that problem on a different day.
+            by_slug_and_date[(slug, activity_date)] = record
 
         if len(commits) < 100:
             break
         page += 1
 
-    return sorted(by_slug.values(), key=lambda row: (row["date"], row["title"].lower()))
-
+    return sorted(
+        by_slug_and_date.values(),
+        key=lambda row: (row["date"], row["title"].lower(), row["slug"]),
+    )
 
 def main() -> None:
     solves = collect_solves()
