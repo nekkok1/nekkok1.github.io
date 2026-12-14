@@ -25,7 +25,9 @@
 body{background-image:linear-gradient(rgba(112,91,62,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(112,91,62,.018) 1px,transparent 1px);background-size:32px 32px}
 .top{background:color-mix(in srgb,var(--bg) 94%,transparent)}
 .brand{letter-spacing:-.035em}
-.mark{border-radius:2px}
+.mark{display:block;width:40px;height:40px;padding:0;border-radius:0;background:none;box-shadow:none;transform:none;object-fit:contain}
+[data-theme=dark] .mark{background:#f5f3ee;border-radius:5px;padding:3px}
+@media(max-width:600px){.mark{width:34px;height:34px}}
 .eyebrow{letter-spacing:.14em}
 .eyebrow:before{content:"";display:inline-block;width:6px;height:6px;background:var(--clay);margin:0 8px 1px 0;transform:rotate(45deg)}
 .hero h1{letter-spacing:-.055em;line-height:1.02}
@@ -44,7 +46,7 @@ body{background-image:linear-gradient(rgba(112,91,62,.025) 1px,transparent 1px),
 </style>
 </head>
 <body>
-<header class="top"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#home"><span class="mark">N</span><span>Nekko Labs</span></a><div class="links"><a class="active" href="#home">Home</a><a href="#index">Research</a><a href="#solutions">Coding</a></div><button class="theme" id="theme" aria-label="Toggle colour theme">☾</button></nav></header>
+<header class="top"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#home"><img class="mark" src="assets/nekko-logo.png" width="40" height="40" alt="" decoding="async"><span>Nekko Labs</span></a><div class="links"><a class="active" href="#home">Home</a><a href="#index">Research</a><a href="#solutions">Coding</a></div><button class="theme" id="theme" aria-label="Toggle colour theme">☾</button></nav></header>
 <main class="wrap" id="home">
 <section class="hero" aria-labelledby="hero-title">
 <div class="tile-field" id="tile-field" aria-hidden="true"></div>
