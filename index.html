@@ -73,6 +73,29 @@ body{background-image:none}
 .search-feedback{min-height:12px}
 @media(max-width:600px){.hero{padding:46px 0 30px;min-height:0}.hero h1{font-size:clamp(42px,11vw,58px);margin-bottom:22px}.tile-field{display:none}.section{padding:38px 0}}
 
+/* Interactive model lab */
+.neural-lab{padding:30px 0 54px;border-bottom:1px solid var(--line)}
+.neural-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:16px}
+.neural-head h2{font:600 clamp(24px,3vw,34px)/1 var(--serif);letter-spacing:-.04em;margin:7px 0 0}
+.neural-head p{font-size:11px;color:var(--muted);max-width:340px;margin:0}
+.neural-shell{border:1px solid var(--line);background:var(--surface);border-radius:3px;overflow:hidden}
+.neural-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.neural-mode{border:1px solid var(--line);border-radius:3px;background:transparent;padding:7px 11px;font:9px var(--mono);letter-spacing:.05em;color:var(--muted);cursor:pointer}
+.neural-mode[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.neural-live{margin-left:auto;font:9px var(--mono);color:var(--muted);display:flex;align-items:center;gap:7px}
+.neural-live:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.neural-stage{position:relative;min-height:290px;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--blue) 5%,var(--surface)),var(--surface) 70%)}
+#neural-canvas{display:block;width:100%;height:310px;touch-action:pan-y}
+.neural-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-top:1px solid var(--line);font:9px var(--mono);color:var(--muted)}
+.neural-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.neural-inspector{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:20px;align-items:center;flex-wrap:wrap;min-height:52px}
+.neural-readout{font:10px var(--mono);color:var(--muted)}
+.neural-readout strong{color:var(--ink);font-weight:500}
+.attn-tokens{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.attn-token{border:1px solid var(--line);background:transparent;border-radius:2px;padding:5px 8px;font:9px var(--mono);color:var(--muted);cursor:pointer}
+.attn-token[aria-pressed=true]{color:var(--ink);border-color:var(--violet);background:color-mix(in srgb,var(--violet) 10%,transparent)}
+@media(max-width:600px){.neural-head{display:block}.neural-head p{margin-top:10px}.neural-stage{min-height:250px}#neural-canvas{height:260px}.neural-caption{align-items:flex-start;flex-direction:column}.attn-tokens{margin-left:0}}
 </style>
 </head>
 <body>
@@ -84,7 +107,19 @@ body{background-image:none}
 <div class="search-wrap"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="notebook-search" type="search" placeholder="Search derivations, papers and problems…" autocomplete="off"><span class="key">⌘ K</span></label><p class="search-feedback" id="search-feedback" aria-live="polite">Search the notebook, or start with a question below.</p></div>
 <div class="suggestions"><button class="suggestion" data-query="softmax gradient">Derive the softmax gradient</button><button class="suggestion" data-query="attention from scratch">Attention from scratch</button><button class="suggestion" data-query="linear algebra">Linear algebra notes</button></div>
 </div></section>
-
+<section class="neural-lab" id="model-lab" aria-labelledby="neural-title">
+ <div class="neural-head"><div><p class="eyebrow">A MODEL, MADE VISIBLE</p><h2 id="neural-title">Inside the weights</h2></div><p>Move through the network. Select a node or switch to attention to inspect how information is routed.</p></div>
+ <div class="neural-shell">
+  <div class="neural-toolbar" role="group" aria-label="Model visualization mode">
+   <button class="neural-mode" data-model-mode="weights" aria-pressed="true">01 / WEIGHTS</button>
+   <button class="neural-mode" data-model-mode="attention" aria-pressed="false">02 / ATTENTION MASK</button>
+   <span class="neural-live">LIVE MODEL VIEW</span>
+  </div>
+  <div class="neural-stage"><canvas id="neural-canvas" aria-label="Interactive neural network visualization. Hover or select nodes to inspect connections."></canvas></div>
+  <div class="neural-caption"><span id="neural-caption-text">FEED-FORWARD NETWORK · CONNECTION WIDTH = WEIGHT MAGNITUDE</span><span class="neural-legend"><span><i class="legend-dot" style="background:var(--red)"></i>negative</span><span><i class="legend-dot" style="background:var(--blue)"></i>positive</span><span><i class="legend-dot" style="background:var(--muted)"></i>masked</span></span></div>
+  <div class="neural-inspector"><span class="neural-readout" id="neural-readout"><strong>Hover a neuron</strong> to inspect its incoming weights.</span><div class="attn-tokens" id="attn-tokens" hidden></div></div>
+ </div>
+</section>
 <section class="section" id="index"><div class="section-head"><div><p class="eyebrow">THE LIBRARY</p><h2>The Index</h2><p class="section-deck">Every derivation, implementation, video and daily problem in one searchable place.</p></div><p class="mono" id="index-total">0 entries</p></div>
 <div class="index-toolbar" role="group" aria-label="Filter notebook entries"><button class="tab active" data-category="Home">Home</button><button class="tab" data-category="Research">Research</button><button class="tab" data-category="Coding">Coding</button><span class="result-count" id="result-count">0 results</span></div>
 <div class="gallery" id="gallery"><div class="empty-state"><strong>The notebook is ready for its first entry.</strong><p>Research posts, code, videos and daily problems will appear here when you add them to the content index.</p></div></div>
@@ -252,6 +287,33 @@ Promise.all([
  posts=[...editorial,...dailyEntries];
  renderIndex();renderPractice();loadSolutionRepos();
 });
+/* Interactive neural weights + attention mask explorer */
+const modelCanvas=document.getElementById('neural-canvas'),modelCtx=modelCanvas.getContext('2d');
+const modelReadout=document.getElementById('neural-readout'),modelCaption=document.getElementById('neural-caption-text'),tokenBar=document.getElementById('attn-tokens');
+let modelMode='weights',modelHover=null,modelSelected=null,attentionToken=3,modelW=0,modelH=310,modelDpr=1,modelFrame=0;
+const modelTokens=['The','model','learns','from','context','and','weights','matter'];
+const modelNodes=[7,6,5,4],modelColors={pos:'#3d5bd9',neg:'#e5483b',muted:'#a2a2a5'};
+const weight=(a,b)=>Math.sin((a+1)*12.9898+(b+1)*78.233)*0.72;
+function setModelMode(mode){modelMode=mode;modelHover=null;modelSelected=null;document.querySelectorAll('[data-model-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modelMode===mode)));tokenBar.hidden=mode!=='attention';modelCaption.textContent=mode==='weights'?'FEED-FORWARD NETWORK · LINE WIDTH = WEIGHT MAGNITUDE':'CAUSAL SELF-ATTENTION · DIMMED CELLS ARE MASKED';modelReadout.innerHTML=mode==='weights'?'<strong>Hover a neuron</strong> to inspect its incoming weights.':'<strong>Choose a token</strong> to inspect its attention distribution.';drawModel()}
+document.querySelectorAll('[data-model-mode]').forEach(b=>b.addEventListener('click',()=>setModelMode(b.dataset.modelMode)));
+modelTokens.forEach((token,i)=>{const b=document.createElement('button');b.className='attn-token';b.textContent=token;b.setAttribute('aria-pressed',String(i===attentionToken));b.addEventListener('click',()=>{attentionToken=i;tokenBar.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));modelReadout.innerHTML='<strong>Query: '+token+'</strong> · causal attention can only look left.';drawModel()});tokenBar.append(b)});
+function resizeModel(){const rect=modelCanvas.getBoundingClientRect();modelDpr=Math.min(devicePixelRatio||1,2);modelW=Math.max(300,rect.width);modelH=rect.height||310;modelCanvas.width=Math.round(modelW*modelDpr);modelCanvas.height=Math.round(modelH*modelDpr);modelCtx.setTransform(modelDpr,0,0,modelDpr,0,0);drawModel()}
+function nodePositions(){const layers=modelMode==='weights'?modelNodes:[8];const gap=modelW/(layers.length+1);return layers.map((count,l)=>Array.from({length:count},(_,i)=>({x:gap*(l+1),y:modelH*(i+1)/(count+1),layer:l,index:i})))}
+function drawModel(){if(!modelCtx||!modelW)return;const c=modelCtx;c.clearRect(0,0,modelW,modelH);modelFrame+=1;
+ if(modelMode==='weights'){const layers=nodePositions(),hover=modelHover||modelSelected;
+  for(let l=0;l<layers.length-1;l++)for(let i=0;i<layers[l].length;i++)for(let j=0;j<layers[l+1].length;j++){const a=layers[l][i],b=layers[l+1][j],v=weight(l*31+i,j),active=!hover||hover.layer===l+1&&hover.index===j||hover.layer===l&&hover.index===i;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.strokeStyle=v>=0?modelColors.pos:modelColors.neg;c.globalAlpha=active?(.16+Math.abs(v)*.5):.045;c.lineWidth=.5+Math.abs(v)*2.4;c.stroke()}
+  c.globalAlpha=1;layers.forEach((layer,l)=>layer.forEach(n=>{const active=hover&&hover.layer===n.layer&&hover.index===n.index;c.beginPath();c.arc(n.x,n.y,active?8:5.5,0,Math.PI*2);c.fillStyle=active?'#f2c12e':l===0?'#3fae6a':l===layers.length-1?'#e5483b':'#3d5bd9';c.fill();c.lineWidth=1.2;c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--surface');c.stroke()}));
+  c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted');c.font='9px "Martian Mono",monospace';c.textAlign='center';['INPUT','HIDDEN 01','HIDDEN 02','OUTPUT'].forEach((t,i)=>c.fillText(t,modelW*(i+1)/5,17));
+  if(hover){const incoming=hover.layer?Array.from({length:layers[hover.layer-1].length},(_,i)=>weight((hover.layer-1)*31+i,hover.index)):[];modelReadout.innerHTML='<strong>Layer '+(hover.layer+1)+' · neuron '+(hover.index+1)+'</strong> · '+incoming.length+' incoming weights · mean '+(incoming.length?incoming.reduce((a,b)=>a+b,0)/incoming.length:0).toFixed(3)}
+ }else{const pad=Math.min(26,modelW*.06),size=Math.min((modelW-pad*2)/8,27),x0=(modelW-size*8)/2,y0=(modelH-size*8)/2+5;c.font='9px "Martian Mono",monospace';c.textAlign='center';
+  for(let r=0;r<8;r++)for(let col=0;col<8;col++){const x=x0+col*size,y=y0+r*size,masked=col>r,score=masked?0:Math.exp(-Math.abs(r-col)*.55)*(0.35+((r*7+col*3)%5)/10),selected=r===attentionToken;c.fillStyle=masked?'rgba(162,162,165,.08)':'rgba(122,79,208,'+(0.10+score*.68)+')';c.fillRect(x+1,y+1,size-2,size-2);if(selected&&!masked){c.strokeStyle='#f2c12e';c.lineWidth=1.5;c.strokeRect(x+1.5,y+1.5,size-3,size-3)}}
+  c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted');for(let i=0;i<8;i++){c.fillText(modelTokens[i],x0+i*size+size/2,y0-8);c.save();c.translate(x0-9,y0+i*size+size/2);c.rotate(-Math.PI/2);c.fillText(modelTokens[i],0,0);c.restore()}
+  c.textAlign='left';c.fillText('QUERY → '+modelTokens[attentionToken].toUpperCase(),x0,y0+8*size+18);
+ }
+}
+function modelPointer(e){const rect=modelCanvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;if(modelMode==='weights'){const layers=nodePositions();let best=null,dist=18;layers.forEach(layer=>layer.forEach(n=>{const d=Math.hypot(n.x-x,n.y-y);if(d<dist){dist=d;best=n}}));modelHover=best;modelCanvas.style.cursor=best?'pointer':'crosshair';if(best)modelReadout.innerHTML='<strong>Layer '+(best.layer+1)+' · neuron '+(best.index+1)+'</strong> · click to pin this neuron';drawModel()}else{const size=Math.min((modelW-Math.min(52,modelW*.12))/8,27),x0=(modelW-size*8)/2,y0=(modelH-size*8)/2+5,col=Math.floor((x-x0)/size),row=Math.floor((y-y0)/size);if(row>=0&&row<8&&col>=0&&col<=row){attentionToken=row;tokenBar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===row)));modelReadout.innerHTML='<strong>Query: '+modelTokens[row]+'</strong> · attends across '+(row+1)+' visible token positions.';drawModel()}}}
+modelCanvas.addEventListener('pointermove',modelPointer);modelCanvas.addEventListener('pointerleave',()=>{modelHover=null;modelCanvas.style.cursor='crosshair';drawModel()});modelCanvas.addEventListener('click',()=>{if(modelMode==='weights'&&modelHover){modelSelected=modelHover;modelReadout.innerHTML='<strong>Neuron pinned</strong> · layer '+(modelSelected.layer+1)+', node '+(modelSelected.index+1)+'. Move away to clear.';drawModel()}});
+if('ResizeObserver'in window)new ResizeObserver(resizeModel).observe(modelCanvas);else window.addEventListener('resize',resizeModel);resizeModel();
 })();
 </script>
 </body>
