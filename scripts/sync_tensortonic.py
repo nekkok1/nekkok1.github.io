@@ -90,7 +90,7 @@ def collect_solves() -> list[dict[str, str]]:
 
         for item in commits:
             message = (item.get("commit", {}).get("message") or "").splitlines()[0].strip()
-            match = re.fullmatch(r"Solve\\s+([a-z0-9][a-z0-9-]*)", message, flags=re.IGNORECASE)
+            match = re.fullmatch(r"Solve\s+([a-z0-9][a-z0-9-]*)", message, flags=re.IGNORECASE)
             if not match:
                 continue
 
