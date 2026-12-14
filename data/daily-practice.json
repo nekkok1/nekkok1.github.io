@@ -1,3 +1,25 @@
 {
-  "solves": []
+  "solves": [
+    {
+      "date": "2026-12-14",
+      "platform": "TensorTonic",
+      "title": "Implement Sigmoid in NumPy",
+      "topic": "other",
+      "url": "https://www.tensortonic.com/problems/sigmoid-numpy"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "TensorTonic",
+      "title": "Implement Leaky ReLU (with α)",
+      "topic": "other",
+      "url": "https://www.tensortonic.com/problems/leaky-relu"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "TensorTonic",
+      "title": "Implement Tanh Activation",
+      "topic": "other",
+      "url": "https://www.tensortonic.com/problems/tanh-activation"
+    }
+  ]
 }
