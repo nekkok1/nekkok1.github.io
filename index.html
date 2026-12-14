@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f1e8">
-<meta name="description" content="Nekko Labs — mathematics, machine learning and computation, built from the root up.">
+<meta name="theme-color" content="#f5f3ee">
+<meta name="description" content="Nekko Labs — Intelligence from first principles.">
 <title>Nekko Labs — The research index</title>
 <link rel="icon" href="https://github.com/nekkok1.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Martian+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f5f1e8;--surface:#fbf8f0;--ink:#29251f;--muted:#80786c;--line:#dcd3c4;--clay:#b33b32;--fig:#927b63;--cactus:#68785d;--sky:#718895;--olive:#a18a55;--mono:"IBM Plex Mono",monospace;--serif:"Shippori Mincho",Georgia,serif;--sans:"Zen Kaku Gothic New",Arial,sans-serif}
-:root[data-theme=dark]{color-scheme:dark;--bg:#211f1b;--surface:#292620;--ink:#eee7d9;--muted:#b2a797;--line:#484136;--clay:#df7669;--fig:#c1a486;--cactus:#a4b18f;--sky:#9eb7c2;--olive:#c4ad75}
+:root{color-scheme:light;--bg:#f5f3ee;--surface:#fffefa;--ink:#1e1e1e;--muted:#686868;--line:#d9d7d1;--red:#e5483b;--orange:#f28c28;--yellow:#f2c12e;--green:#3fae6a;--cyan:#2b9ed6;--blue:#3d5bd9;--violet:#7a4fd0;--clay:var(--red);--fig:var(--blue);--cactus:var(--green);--sky:var(--violet);--olive:var(--orange);--mono:"Martian Mono",monospace;--serif:"Bricolage Grotesque",sans-serif;--sans:"Schibsted Grotesk",Arial,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0c;--surface:#141518;--ink:#ecebe6;--muted:#a2a2a5;--line:#303136;--red:#ff6257;--orange:#ffad4d;--yellow:#f8d75b;--green:#55d58a;--cyan:#56c5f5;--blue:#7188ff;--violet:#a58aff}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);transition:background .2s,color .2s}a{color:inherit;text-decoration:none}a:hover{color:var(--cactus)}button,input{font:inherit}button{color:inherit}.wrap{width:min(1160px,calc(100% - 64px));margin:auto}.mono,.eyebrow,.meta,.label{font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px)}.nav{display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:600 22px var(--serif)}.mark{display:grid;place-items:center;width:31px;height:31px;border-radius:2px;background:var(--clay);color:#fff8ed;font:600 20px var(--serif);box-shadow:inset 0 0 0 1px #8f2b25;transform:rotate(-3deg)}.links{display:flex;gap:26px;color:var(--muted);font-size:12px}.links a:hover,.links a.active{color:var(--ink)}.theme{border:1px solid var(--line);background:transparent;border-radius:30px;padding:6px 11px;cursor:pointer}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:82px 0 58px;min-height:510px}.hero-inner{position:relative;z-index:2;max-width:760px}.hero h1{font:500 clamp(48px,7vw,82px)/.94 var(--serif);letter-spacing:-.045em;margin:16px 0 22px;max-width:800px}.hero h1 em{font-weight:400;color:var(--muted)}.hero-copy{font-size:14px;color:var(--muted);max-width:530px;margin-bottom:30px}.tile-field{position:absolute;inset:0 0 0 auto;width:min(52%,590px);height:100%;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);gap:5px;padding:28px 0 28px 20px;opacity:.8;mask-image:linear-gradient(90deg,transparent,#000 22%)}.glyph{display:grid;place-items:center;color:var(--muted);font:clamp(11px,1.4vw,17px) var(--serif);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:3px;transition:transform .35s,color .35s,background .35s,border-color .35s;user-select:none}.glyph.hot{color:var(--clay);background:color-mix(in srgb,var(--clay) 13%,transparent);border-color:color-mix(in srgb,var(--clay) 50%,var(--line));transform:translateY(-5px) scale(1.07)}.glyph.root{color:var(--cactus);border-color:var(--cactus);background:color-mix(in srgb,var(--cactus) 12%,transparent)}.search-wrap{position:relative;max-width:620px}.searchbox{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:7px 10px 7px 15px;box-shadow:0 5px 18px #4a38200a}.searchbox input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px;padding:8px 0}.searchbox input::placeholder{color:var(--muted)}.key{white-space:nowrap;border:1px solid var(--line);border-radius:4px;padding:3px 6px;font:9px var(--mono);color:var(--muted)}.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.suggestion,.tab,.topic-filter{border:1px solid var(--line);background:transparent;border-radius:4px;padding:6px 10px;font-size:11px;color:var(--muted);cursor:pointer;transition:background .2s,border-color .2s,color .2s}.suggestion:hover,.tab:hover,.topic-filter:hover{border-color:var(--ink);color:var(--ink)}.suggestion{border-radius:30px}.search-feedback{font:10px var(--mono);color:var(--muted);margin:13px 0 0;min-height:16px}.section{padding:58px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}.section h2{font:500 34px/1 var(--serif);letter-spacing:-.025em;margin:0}.section-deck{font-size:12px;color:var(--muted);max-width:370px;margin:8px 0 0}.index-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0}.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}.result-count{margin-left:auto;font:10px var(--mono);color:var(--muted)}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.post-card{border:1px solid var(--line);background:var(--surface);border-radius:2px;overflow:hidden;min-width:0;transition:transform .22s,border-color .22s,box-shadow .22s}.post-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--muted) 55%,var(--line));box-shadow:0 14px 35px #2522160d}.card-visual{height:160px;position:relative;overflow:hidden;background:color-mix(in srgb,var(--topic,var(--cactus)) 12%,var(--surface));display:grid;place-items:center}.card-visual img,.card-visual video{width:100%;height:100%;object-fit:cover;display:block}.visual-mark{font:500 64px var(--serif);color:var(--topic,var(--cactus));opacity:.75}.card-body{padding:16px}.card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.category-dot{display:inline-flex;align-items:center;gap:7px;font:9px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.category-dot:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--topic,var(--cactus))}.card-date{font:9px var(--mono);color:var(--muted)}.card-title{font:22px/1.1 var(--serif);margin:0 0 8px}.card-summary{font-size:11px;line-height:1.6;color:var(--muted);margin:0;min-height:36px}.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.card-tag{font:9px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:3px 6px}.empty-state{grid-column:1/-1;border:1px dashed var(--line);padding:42px 20px;text-align:center;color:var(--muted);border-radius:6px}.empty-state strong{display:block;color:var(--ink);font:24px var(--serif);font-weight:400;margin-bottom:6px}.empty-state p{font-size:12px;margin:0}
 .repo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.repo-card{border:1px solid var(--line);background:var(--surface);border-radius:2px;padding:20px;min-width:0;transition:transform .2s,border-color .2s}.repo-card:hover{transform:translateY(-3px);border-color:var(--muted)}.repo-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.repo-icon{font:25px var(--mono);color:var(--repo-accent,var(--cactus))}.repo-status{font:9px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.repo-card h3{font:25px var(--serif);margin:12px 0 5px;overflow-wrap:anywhere}.repo-card p{font-size:11px;color:var(--muted);min-height:34px;margin:0 0 15px}.repo-stats{display:flex;gap:14px;flex-wrap:wrap;font:9px var(--mono);color:var(--muted);padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.repo-files{display:grid;gap:5px;margin:12px 0}.repo-file{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:var(--muted);overflow-wrap:anywhere}.repo-file a{color:var(--ink)}.repo-link{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.05em}.repo-note{font:9px var(--mono);color:var(--muted);margin-top:14px}@media(max-width:600px){.repo-grid{grid-template-columns:1fr}}.practice-layout{display:grid;grid-template-columns:220px 1fr;gap:38px}.practice-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:25px}.stat{padding:0 14px;border-left:1px solid var(--line)}.stat:first-child{padding-left:0;border:0}.stat strong{display:block;font:38px var(--serif);line-height:1.1}.stat span{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.topic-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}.topic-filter{padding:4px 8px;font:9px var(--mono)}.topic-filter.active{border-color:var(--ink);color:var(--ink);background:var(--surface)}.topic-filter:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--swatch);margin-right:6px}.heat-scroll{overflow-x:auto;padding-bottom:5px}.heat-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:0 0 6px 28px;min-width:620px;font:9px var(--mono);color:var(--muted)}.heat-wrap{display:flex;gap:8px;min-width:648px}.weekdays{display:grid;grid-template-rows:repeat(7,12px);gap:4px;width:20px;font:8px var(--mono);color:var(--muted)}.weekdays span:nth-child(2n){visibility:hidden}.heatgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:4px}.day{border:0;border-radius:2px;background:color-mix(in srgb,var(--muted) 13%,var(--surface));padding:0;position:relative;cursor:default}.day[data-level="1"]{background:color-mix(in srgb,var(--topic-color,var(--cactus)) 35%,var(--surface))}.day[data-level="2"]{background:color-mix(in srgb,var(--topic-color,var(--cactus)) 55%,var(--surface))}.day[data-level="3"]{background:color-mix(in srgb,var(--topic-color,var(--cactus)) 75%,var(--surface))}.day[data-level="4"]{background:var(--topic-color,var(--cactus))}.day.dimmed{opacity:.16}.day:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.heat-legend{display:flex;justify-content:space-between;margin-top:12px;font:9px var(--mono);color:var(--muted)}.preview{position:fixed;z-index:50;display:none;width:245px;padding:13px;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 35px #0002;pointer-events:none}.preview.show{display:block}.preview-date{font:9px var(--mono);color:var(--muted)}.preview-title{font:19px/1.2 var(--serif);margin:5px 0}.preview-sub{font-size:10px;color:var(--muted)}
@@ -43,14 +43,44 @@ body{background-image:linear-gradient(rgba(112,91,62,.025) 1px,transparent 1px),
 .card-tag{border-radius:1px}
 .day{border-radius:1px}
 
+
+/* Spectrum system: color is a data signal, not decoration. */
+:root{--serif:"Bricolage Grotesque",sans-serif}
+body{background-image:none}
+.top{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.brand{font-family:var(--sans);font-weight:700;letter-spacing:-.045em}
+.mark{border-radius:0;transform:none;box-shadow:none}
+.hero{padding:64px 0 38px;min-height:0}
+.hero-inner{max-width:760px}
+.hero h1{font:600 clamp(46px,6.2vw,76px)/1.02 var(--serif);letter-spacing:-.065em;max-width:760px;margin:12px 0 28px}
+.hero-copy{display:none}
+.tile-field{display:none}
+.eyebrow{letter-spacing:.12em;color:var(--muted)}
+.eyebrow:before{content:none}
+.search-wrap{max-width:580px}
+.searchbox{background:var(--surface);border-radius:3px;box-shadow:none}
+.suggestion,.tab,.topic-filter{border-radius:3px}
+.suggestion{border-radius:3px}
+.suggestion:hover,.tab:hover,.topic-filter:hover{border-color:var(--ink)}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.section{background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 28px);background-size:100% 1px;background-repeat:no-repeat;background-position:bottom;border-bottom:0}
+.section h2,.card-title,.repo-card h3,.preview-title{font-family:var(--serif);font-weight:600;letter-spacing:-.035em}
+.post-card,.repo-card{border-radius:3px;box-shadow:none}
+.post-card:hover,.repo-card:hover{box-shadow:none;border-color:var(--ink)}
+.card-visual{border-bottom:1px solid var(--line)}
+.card-tag,.day,.empty-state,.preview{border-radius:2px}
+.topic-filter.active{border-color:var(--ink);color:var(--ink);background:var(--surface)}
+.search-feedback{min-height:12px}
+@media(max-width:600px){.hero{padding:46px 0 30px;min-height:0}.hero h1{font-size:clamp(42px,11vw,58px);margin-bottom:22px}.tile-field{display:none}.section{padding:38px 0}}
+
 </style>
 </head>
 <body>
 <header class="top"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#home"><img class="mark" src="assets/nekko-logo.png" width="40" height="40" alt="" decoding="async"><span>Nekko Labs</span></a><div class="links"><a class="active" href="#home">Home</a><a href="#index">Research</a><a href="#solutions">Coding</a></div><button class="theme" id="theme" aria-label="Toggle colour theme">☾</button></nav></header>
 <main class="wrap" id="home">
 <section class="hero" aria-labelledby="hero-title">
-<div class="tile-field" id="tile-field" aria-hidden="true"></div>
-<div class="hero-inner"><p class="eyebrow">NEKKO LABS · 根っこ · THE NOTEBOOK</p><h1 id="hero-title">Mathematics and machine learning,<br><em>from the root up.</em></h1><p class="hero-copy">An independent lab notebook. Derivations, implementations and experiments — made visible, one careful step at a time.</p>
+
+<div class="tile-field" id="tile-field" aria-hidden="true"></div><div class="hero-inner"><p class="eyebrow">NEKKO LABS · 根っこ · THE NOTEBOOK</p><h1 id="hero-title">Intelligence from first principles</h1>
 <div class="search-wrap"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="notebook-search" type="search" placeholder="Search derivations, papers and problems…" autocomplete="off"><span class="key">⌘ K</span></label><p class="search-feedback" id="search-feedback" aria-live="polite">Search the notebook, or start with a question below.</p></div>
 <div class="suggestions"><button class="suggestion" data-query="softmax gradient">Derive the softmax gradient</button><button class="suggestion" data-query="attention from scratch">Attention from scratch</button><button class="suggestion" data-query="linear algebra">Linear algebra notes</button></div>
 </div></section>
@@ -71,7 +101,7 @@ body{background-image:linear-gradient(rgba(112,91,62,.025) 1px,transparent 1px),
 
 </main>
 <div class="preview" id="day-preview" role="status"><div class="preview-date" id="preview-date"></div><div class="preview-title" id="preview-title"></div><div class="preview-sub" id="preview-sub"></div></div>
-<footer class="footer">© 2026 <a href="https://github.com/nekkok1">Nekko Labs</a> · Mathematics and machine learning, from the root up.</footer>
+<footer class="footer">© 2026 <a href="https://github.com/nekkok1">Nekko Labs</a> · Intelligence from first principles</footer>
 <script>
 (()=> {
 'use strict';
@@ -126,8 +156,8 @@ async function loadSolutionRepos(){
  });
  const note=document.getElementById('repo-updated');note.textContent='Checked GitHub just now · File counts exclude README and LICENSE · '+new Date().toLocaleTimeString();
 }
-const topicColors={analysis:'var(--clay)',probability:'var(--fig)',optimization:'var(--cactus)','linear-algebra':'var(--sky)',other:'var(--olive)'};
-const platformColors={tensortonic:'var(--clay)',codeforces:'var(--fig)',leetgpu:'var(--cactus)',leetcode:'var(--sky)',other:'var(--olive)'};
+const topicColors={analysis:'var(--red)',probability:'var(--blue)',optimization:'var(--green)','linear-algebra':'var(--violet)',other:'var(--cyan)'};
+const platformColors={tensortonic:'var(--red)',codeforces:'var(--blue)',leetgpu:'var(--green)',leetcode:'var(--violet)',other:'var(--cyan)'};
 const platformKey=value=>{const v=norm(value).replace(/[^a-z]/g,'');return ({tensortonic:'tensortonic',codeforces:'codeforces',leetgpu:'leetgpu',leetcode:'leetcode'}[v]||'other')};
 let posts=[],solves=[],activeCategory='Home',activeTopic='All';
 const norm=value=>String(value??'').toLowerCase();
