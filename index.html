@@ -92,11 +92,21 @@ function buildCard(post){
 function renderIndex(){
  const query=norm(searchInput.value).trim(),filtered=posts.filter(post=>(activeCategory==='All'||categoryOf(post)===activeCategory)&&(!query||postText(post).includes(query)));
  const gallery=document.getElementById('gallery');gallery.replaceChildren();
+ const dailyMatches=filtered.filter(post=>categoryOf(post)==='Daily').length,postMatches=filtered.length-dailyMatches;
  document.getElementById('result-count').textContent=filtered.length+' results';
  document.getElementById('index-total').textContent=posts.length+' entries';
  if(!filtered.length){const empty=document.createElement('div');empty.className='empty-state';const strong=document.createElement('strong');strong.textContent=query?'No matching notes yet.':'The notebook is ready for its first entry.';const p=document.createElement('p');p.textContent=query?'Try another phrase, or clear the search.':'Research posts, code, videos and daily problems will appear here when you add them to the content index.';empty.append(strong,p);gallery.appendChild(empty)}
  else filtered.forEach(post=>gallery.appendChild(buildCard(post)));
- feedback.textContent=query?'Found '+filtered.length+' notebook entries for “'+searchInput.value+'”.':'Search the notebook, or start with a question below.';
+ feedback.textContent=query?'Found '+postMatches+' posts, '+dailyMatches+' problems for “'+searchInput.value+'”.':'Search the notebook, or start with a question below.';
+}
+function renderAnatomy(editorial){
+ const post=editorial[0];if(!post)return;
+ const statement=document.querySelector('#part-statement .anatomy-placeholder'),proof=document.querySelector('#part-proof .anatomy-placeholder'),code=document.querySelector('#part-code .anatomy-placeholder'),video=document.querySelector('#part-video .anatomy-placeholder');
+ if(post.title){document.querySelector('#part-statement h3').textContent=post.title}
+ if(post.statement){statement.textContent=post.statement}
+ if(post.proof){proof.textContent=post.proof}
+ if(post.code){const pre=document.createElement('pre');pre.className='code-panel';pre.textContent=post.code;code.replaceWith(pre)}
+ if(post.videoUrl){const player=document.createElement('video');player.controls=true;player.playsInline=true;player.preload='metadata';player.src=post.videoUrl;player.style.width='100%';player.style.borderRadius='5px';video.replaceWith(player)}
 }
 document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{activeCategory=button.dataset.category;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===button));renderIndex()}));
 searchInput.addEventListener('input',renderIndex);
@@ -146,9 +156,11 @@ Promise.all([
  fetch('./data/content-index.json').then(r=>r.ok?r.json():{posts:[]}).catch(()=>({posts:[]})),
  fetch('./data/daily-practice.json').then(r=>r.ok?r.json():{solves:[]}).catch(()=>({solves:[]}))
 ]).then(([content,daily])=>{
- posts=Array.isArray(content)?content:(Array.isArray(content.posts)?content.posts:[]);
+ const editorial=Array.isArray(content)?content:(Array.isArray(content.posts)?content.posts:[]);
  solves=Array.isArray(daily)?daily:(Array.isArray(daily.solves)?daily.solves:[]);
- renderIndex();renderPractice();
+ const dailyEntries=solves.map(item=>({category:'Daily',date:item.date,title:item.title||'Untitled problem',summary:item.platform||item.topic||'Daily problem',topic:item.topic||'other',tags:[item.platform,item.topic].filter(Boolean),url:item.url}));
+ posts=[...editorial,...dailyEntries];
+ renderIndex();renderPractice();renderAnatomy(editorial);
 });
 })();
 </script>
