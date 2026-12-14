@@ -1,6 +1,11 @@
 name: Sync TensorTonic activity
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync_tensortonic.py"
+      - ".github/workflows/sync-tensortonic.yml"
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
