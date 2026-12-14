@@ -372,7 +372,7 @@ main.wrap{padding:8px 8px 0}
 <section class="section" id="practice"><div class="section-head"><div><p class="eyebrow">CONSISTENCY, MADE VISIBLE</p><h2>The practice wall</h2><p class="section-deck">A calendar of the work. Each day carries its topic colour; hover or focus a square to inspect the problems.</p></div><p class="mono">DAILY PRACTICE</p></div>
 <div class="practice-layout"><div><p class="eyebrow">A SMALL RECORD, EVERY DAY</p><p class="section-deck">No sample activity is shown. The wall fills as you add solved problems to the data file.</p></div><div><div class="practice-stats"><div class="stat"><strong id="day-streak">0</strong><span>Day streak</span></div><div class="stat"><strong id="longest-streak">0</strong><span>Longest streak</span></div><div class="stat"><strong id="problems-solved">0</strong><span>Problems solved</span></div><div class="stat"><strong id="this-month">0</strong><span>This month</span></div></div>
 <div class="topic-filters" id="topic-filters"><button class="topic-filter active" data-topic="All" style="--swatch:var(--muted)">All platforms</button><button class="topic-filter" data-topic="TensorTonic" style="--swatch:var(--clay)">TensorTonic</button><button class="topic-filter" data-topic="Codeforces" style="--swatch:var(--fig)">Codeforces</button><button class="topic-filter" data-topic="LeetGPU" style="--swatch:var(--cactus)">LeetGPU</button><button class="topic-filter" data-topic="Leetcode" style="--swatch:var(--sky)">Leetcode</button></div>
-<div class="heat-scroll"><div class="heat-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div><div class="heat-wrap"><div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="heatgrid" id="heatgrid" aria-label="Daily practice calendar"></div></div></div><div class="heat-legend"><span>Hover a day to see what was solved.</span><span>Less ▫ ░ ▨ ■ More</span></div></div></div>
+<div class="heat-scroll"><div class="heat-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div><div class="heat-wrap"><div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="heatgrid" id="heatgrid" aria-label="Daily practice calendar"></div></div></div><div class="heat-legend"><span id="practice-status" role="status">Loading activity…</span><span>Less ▫ ░ ▨ ■ More</span></div></div></div>
 </section>
 
 
@@ -434,9 +434,9 @@ async function loadSolutionRepos(){
  const note=document.getElementById('repo-updated');note.textContent='Checked GitHub just now · File counts exclude README and LICENSE · '+new Date().toLocaleTimeString();
 }
 const topicColors={analysis:'var(--red)',probability:'var(--blue)',optimization:'var(--green)','linear-algebra':'var(--violet)',other:'var(--cyan)'};
-const platformColors={tensortonic:'var(--red)',codeforces:'var(--blue)',leetgpu:'var(--green)',leetcode:'var(--violet)',other:'var(--cyan)'};
+const platformColors={tensortonic:'var(--green)',codeforces:'var(--blue)',leetgpu:'var(--green)',leetcode:'var(--violet)',other:'var(--cyan)'};
 const platformKey=value=>{const v=norm(value).replace(/[^a-z]/g,'');return ({tensortonic:'tensortonic',codeforces:'codeforces',leetgpu:'leetgpu',leetcode:'leetcode'}[v]||'other')};
-let posts=[],solves=[],activeCategory='Home',activeTopic='All';
+let posts=[],solves=[],activeCategory='Home',activeTopic='All',practiceLoadError=null;
 const norm=value=>String(value??'').toLowerCase();
 const categoryOf=post=>({research:'Research',code:'Coding',coding:'Coding',video:'Coding',daily:'Coding','daily problem':'Coding'}[norm(post.category)]||'Research');
 const postText=post=>[post.title,post.summary,post.description,post.category,...(post.tags||[])].join(' ').toLowerCase();
@@ -498,13 +498,18 @@ function positionPreview(event,cell){const rect=cell.getBoundingClientRect(),x=e
 function renderPractice(){
  const valid=solves.filter(item=>parseDate(item.date)),byDate=new Map();
  valid.forEach(item=>{if(!byDate.has(item.date))byDate.set(item.date,[]);byDate.get(item.date).push(item)});
+ const problemKey=item=>item.slug||item.url||item.title||'unknown:'+item.date;
+ const uniqueProblems=new Set(valid.map(problemKey));
  const today=new Date();today.setHours(0,0,0,0);const todayKey=dateKey(today),yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);
  let cursor=byDate.has(todayKey)?today:new Date(yesterday),streak=0;
  while(byDate.has(dateKey(cursor))){streak++;cursor.setDate(cursor.getDate()-1)}
  const dates=[...byDate.keys()].sort();let longest=0,run=0,prev=null;
  dates.forEach(key=>{const d=parseDate(key);if(prev){const next=new Date(prev);next.setDate(next.getDate()+1);run=dateKey(next)===key?run+1:1}else run=1;longest=Math.max(longest,run);prev=d});
- document.getElementById('day-streak').textContent=streak;document.getElementById('longest-streak').textContent=longest;document.getElementById('problems-solved').textContent=valid.length;
- document.getElementById('this-month').textContent=valid.filter(x=>{const d=parseDate(x.date);return d.getFullYear()===today.getFullYear()&&d.getMonth()===today.getMonth()}).length;
+ document.getElementById('day-streak').textContent=streak;document.getElementById('longest-streak').textContent=longest;document.getElementById('problems-solved').textContent=uniqueProblems.size;
+ const monthProblems=new Set(valid.filter(x=>{const d=parseDate(x.date);return d.getFullYear()===today.getFullYear()&&d.getMonth()===today.getMonth()}).map(problemKey));
+ document.getElementById('this-month').textContent=monthProblems.size;
+ const practiceStatus=document.getElementById('practice-status');
+ if(practiceStatus)practiceStatus.textContent=practiceLoadError||('Loaded '+uniqueProblems.size+' unique problems across '+dates.length+' active days.');
  const year=today.getFullYear(),first=new Date(year,0,1),start=new Date(year,0,1-first.getDay()),grid=document.getElementById('heatgrid');grid.replaceChildren();
  for(let i=0;i<371;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=dateKey(d),items=byDate.get(key)||[],cell=document.createElement('button'),count=items.length;
  cell.type='button';cell.className='day';cell.dataset.date=key;cell.dataset.level=count===0?'0':count===1?'1':count===2?'2':count<=4?'3':'4';
@@ -520,13 +525,18 @@ document.querySelectorAll('.topic-filter').forEach(button=>button.addEventListen
 
 
 Promise.all([
- fetch('./data/content-index.json').then(r=>r.ok?r.json():{posts:[]}).catch(()=>({posts:[]})),
- fetch('./data/daily-practice.json').then(r=>r.ok?r.json():{solves:[]}).catch(()=>({solves:[]}))
+ fetch('./data/content-index.json',{cache:'no-store'}).then(r=>r.ok?r.json():{posts:[]}).catch(()=>({posts:[]})),
+ fetch('./data/daily-practice.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' while loading daily-practice.json');return r.json()})
 ]).then(([content,daily])=>{
  const editorial=Array.isArray(content)?content:(Array.isArray(content.posts)?content.posts:[]);
  solves=Array.isArray(daily)?daily:(Array.isArray(daily.solves)?daily.solves:[]);
  const dailyEntries=solves.map(item=>({category:'Daily',date:item.date,title:item.title||'Untitled problem',summary:item.platform||item.topic||'Daily problem',topic:item.topic||'other',tags:[item.platform,item.topic].filter(Boolean),url:item.url}));
  posts=[...editorial,...dailyEntries];
+ renderIndex();renderPractice();loadSolutionRepos();
+}).catch(error=>{
+ console.error('Nekko Labs activity data failed to load:',error);
+ practiceLoadError='Activity data could not load ('+error.message+'). Refresh to retry.';
+ solves=[];posts=[];
  renderIndex();renderPractice();loadSolutionRepos();
 });
 /* Interactive neural weights + attention mask explorer */
