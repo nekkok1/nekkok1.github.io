@@ -17,38 +17,83 @@
 <body>
 <header class="top"><nav class="nav wrap"><a class="brand" href="#"><span class="mark">N</span><span>Nekko Labs</span></a><div class="links"><a class="active" href="#home">Home</a><a href="#research">Research blog</a><a href="#coding">Coding blog</a></div><button class="theme" id="theme" aria-label="Toggle colour theme">☾</button></nav></header>
 <main class="wrap" id="home">
-<section class="hero"><canvas id="field"></canvas><div class="hero-inner"><p class="eyebrow">NEKKO LABS · 根っこ</p><h1>Mathematics and<br>machine learning,<em>from the root up.</em></h1><p class="lede">An independent lab notebook. We rebuild models from first principles, replicate papers line by line, and solve a problem every day, with the proofs written out.</p><div class="actions"><a class="btn primary" href="#research">Read the research</a><a class="btn" href="#coding">Today's solve</a></div></div><p class="fig">Fig. 0 · A dynamical triangulation of spacetime. Move the cursor to curve it; click to drop a mass.</p></section>
-<section class="section" id="research"><div><h2>Research areas</h2><p class="section-intro">Five tracks. Each post starts from definitions and ends with working code.</p></div><ol class="areas">
-<li class="area"><span class="num">01</span><span><span class="area-name">Machine learning from scratch</span><span class="area-blurb">Autograd, optimisers, transformers: every gradient derived, then coded in NumPy.</span></span><span class="count">1 post →</span></li>
-<li class="area"><span class="num">02</span><span><span class="area-name">Computational neuroscience</span><span class="area-blurb">Integrate-and-fire to Hodgkin–Huxley, plasticity rules, attractor networks.</span></span><span class="count">1 post →</span></li>
-<li class="area"><span class="num">03</span><span><span class="area-name">Reinforcement learning</span><span class="area-blurb">Bandits to PPO, with the convergence arguments, not just the code.</span></span><span class="count">0 posts →</span></li>
-<li class="area"><span class="num">04</span><span><span class="area-name">Quantitative finance</span><span class="area-blurb">Stochastic calculus, pricing, Monte Carlo, market microstructure.</span></span><span class="count">0 posts →</span></li>
-<li class="area"><span class="num">05</span><span><span class="area-name">Paper replications</span><span class="area-blurb">One paper at a time: read, re-derive, reproduce the key figure.</span></span><span class="count">0 posts →</span></li>
-</ol></section>
-<section class="section"><div><h2>Latest research</h2><p class="section-intro"><a href="#research">Full index →</a></p></div><ul class="post-list">
-<li class="post"><time class="date">Dec 10, 2026</time><span><a class="post-title" href="#research">Backpropagation is reverse-mode differentiation</a><span class="summary">A 60-line autograd engine, and the one identity that makes it correct.</span></span><span class="track">Machine learning from scratch</span></li>
-<li class="post"><time class="date">Dec 7, 2026</time><span><a class="post-title" href="#coding">The leaky integrate-and-fire neuron</a><span class="summary">A one-line ODE, its exact firing rate, and a simulator you can play with.</span></span><span class="track">Computational neuroscience</span></li>
-<li class="post"><time class="date">Dec 3, 2026</time><span><a class="post-title" href="#research">Policy gradients from the log-derivative trick</a><span class="summary">Why you can differentiate an expectation over trajectories you cannot differentiate.</span></span><span class="track">Reinforcement learning</span></li>
-<li class="post"><time class="date">Nov 28, 2026</time><span><a class="post-title" href="#research">Black–Scholes is the heat equation in disguise</a><span class="summary">Three changes of variable take the pricing PDE to the one Fourier solved.</span></span><span class="track">Quantitative finance</span></li>
-</ul></section>
-<section class="section" id="coding"><div><h2>Daily practice</h2><p class="section-intro">One problem a day across LeetCode, Codeforces and LeetGPU, each with a proof sketch and its complexity.</p></div><div><div class="heat"><div class="stats"><div class="stat"><strong>7</strong><span>Day streak</span></div><div class="stat"><strong>7</strong><span>Longest</span></div><div class="stat"><strong>9</strong><span>Problems solved</span></div><div class="stat"><strong>9</strong><span>This month</span></div></div><div class="months"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div><div class="heatgrid" id="heatgrid"></div><div class="heat-caption"><span>Hover a day to see what was solved.</span><span>Less ▫ ░ ▨ ■ More</span></div></div>
-<div class="filters"><button class="chip active" data-judge="all">All 9</button><button class="chip" data-judge="Codeforces">Codeforces</button><button class="chip" data-judge="LeetCode">LeetCode</button><button class="chip" data-judge="LeetGPU">LeetGPU</button><button class="chip active" data-level="all">Any level</button><button class="chip" data-level="Easy">Easy</button><button class="chip" data-level="Medium">Medium</button><button class="chip" data-level="Hard">Hard</button><input class="search" id="search" placeholder="Search problems, topics…" aria-label="Search problems"></div>
-<ul class="solves" id="solves">
-<li class="solve" data-judge="LeetCode" data-level="Hard" data-text="42 trapping rain water two pointers arrays"><time class="date">Dec 12</time><span class="judge">LeetCode</span><a href="https://leetcode.com/problems/trapping-rain-water/">42 Trapping Rain Water</a><span class="tags track">two-pointers · arrays</span><span class="difficulty hard">Hard</span></li>
-<li class="solve" data-judge="Codeforces" data-level="Medium" data-text="1352c k-th not divisible by n math rating 1200"><time class="date">Dec 11</time><span class="judge">Codeforces</span><a href="https://codeforces.com/problemset/problem/1352/C">1352C K-th Not Divisible by n</a><span class="tags track">math · rating 1200</span><span class="difficulty medium">Medium</span></li>
-<li class="solve" data-judge="LeetGPU" data-level="Easy" data-text="vector addition cuda memory coalescing"><time class="date">Dec 10</time><span class="judge">LeetGPU</span><a href="#coding">1 Vector Addition</a><span class="tags track">cuda · memory-coalescing</span><span class="difficulty">Easy</span></li>
-<li class="solve" data-judge="LeetCode" data-level="Medium" data-text="300 longest increasing subsequence binary search dp"><time class="date">Dec 09</time><span class="judge">LeetCode</span><a href="https://leetcode.com/problems/longest-increasing-subsequence/">300 Longest Increasing Subsequence</a><span class="tags track">binary-search · dp</span><span class="difficulty medium">Medium</span></li>
-<li class="solve" data-judge="Codeforces" data-level="Easy" data-text="4a watermelon math parity"><time class="date">Dec 08</time><span class="judge">Codeforces</span><a href="https://codeforces.com/problemset/problem/4/A">4A Watermelon</a><span class="tags track">math · parity · rating 800</span><span class="difficulty">Easy</span></li>
-<li class="solve" data-judge="LeetCode" data-level="Medium" data-text="238 product of array except self prefix products"><time class="date">Dec 07</time><span class="judge">LeetCode</span><a href="https://leetcode.com/problems/product-of-array-except-self/">238 Product of Array Except Self</a><span class="tags track">prefix-products · arrays</span><span class="difficulty medium">Medium</span></li>
-<li class="solve" data-judge="LeetGPU" data-level="Medium" data-text="matrix multiplication cuda shared memory tiling"><time class="date">Dec 06</time><span class="judge">LeetGPU</span><a href="#coding">2 Matrix Multiplication</a><span class="tags track">cuda · shared-memory · tiling</span><span class="difficulty medium">Medium</span></li>
-<li class="solve" data-judge="LeetCode" data-level="Easy" data-text="1 two sum hash map arrays"><time class="date">Dec 02</time><span class="judge">LeetCode</span><a href="https://leetcode.com/problems/two-sum/">1 Two Sum</a><span class="tags track">hash-map · arrays</span><span class="difficulty">Easy</span></li>
-<li class="solve" data-judge="Codeforces" data-level="Easy" data-text="1a theatre square math ceil division"><time class="date">Dec 01</time><span class="judge">Codeforces</span><a href="https://codeforces.com/problemset/problem/1/A">1A Theatre Square</a><span class="tags track">math · ceil-division</span><span class="difficulty">Easy</span></li>
-</ul></div></section>
+<section class="hero"><canvas id="field"></canvas><div class="hero-inner"><p class="eyebrow">NEKKO LABS · 根っこ</p><h1>Mathematics and<br>machine learning,<em>from the root up.</em></h1><p class="lede">An independent lab notebook. We rebuild models from first principles, replicate papers line by line, and solve a problem every day, with the proofs written out.</p><div class="actions"><a class="btn primary" href="#research">Read the research</a><a class="btn" href="#daily-practice">Daily practice</a></div></div><p class="fig">Fig. 0 · A dynamical triangulation of spacetime. Move the cursor to curve it; click to drop a mass.</p></section>
+<section class="section" id="research"><div><h2>Research Areas</h2></div></section>
+<section class="section" id="coding"><div><h2>Coding</h2></div></section>
+<section class="section" id="daily-practice"><div><h2>Daily Practice</h2><p class="section-intro">A record of problems solved. Hover over a day to see what was solved.</p></div><div class="heat"><div class="stats"><div class="stat"><strong id="day-streak">0</strong><span>Day Streak</span></div><div class="stat"><strong id="longest-streak">0</strong><span>Longest Streak</span></div><div class="stat"><strong id="problems-solved">0</strong><span>Problems Solved</span></div><div class="stat"><strong id="this-month">0</strong><span>This Month</span></div></div><div class="months" id="calendar-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div><div class="heatgrid" id="heatgrid" aria-label="Daily practice activity calendar"></div><div class="heat-caption"><span>Hover a day to see what was solved.</span><span>Less ▫ ░ ▨ ■ More</span></div></div></section>
 <section class="section"><div><h2>About</h2></div><div class="about-copy"><p><em>Nekko</em> (根っこ) is Japanese for <em>root</em>. The lab’s rule is to go down to the root of each idea: state it precisely, prove what can be proved, then build it with nothing but arrays and a random-number generator.</p><p>Every post has a companion video on YouTube and runnable code on GitHub.</p><div class="actions"><a class="btn" href="https://youtube.com/@nekkolabs">YouTube ↗</a><a class="btn" href="https://github.com/nekkok1">GitHub ↗</a><a class="btn" href="index.xml">RSS</a></div></div></section>
 </main><footer class="footer">© 2026 <a href="https://github.com/nekkok1">Nekko Labs</a> · Built with care</footer>
 <script>
-(()=>{const root=document.documentElement;const saved=localStorage.getItem('nk-theme');if(saved)root.dataset.theme=saved;document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('nk-theme',root.dataset.theme);document.getElementById('theme').textContent=root.dataset.theme==='dark'?'☼':'☾'};
-let judge='all',level='all';document.querySelectorAll('[data-judge]').forEach(b=>b.addEventListener('click',()=>{if(!b.classList.contains('chip'))return;judge=b.dataset.judge;document.querySelectorAll('[data-judge].chip').forEach(x=>x.classList.toggle('active',x===b));filter()}));document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=b.dataset.level;document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('active',x===b));filter()});document.getElementById('search').oninput=filter;function filter(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.solve[data-judge]').forEach(x=>x.classList.toggle('hidden',!(judge==='all'||x.dataset.judge===judge)||!(level==='all'||x.dataset.level===level)||!x.dataset.text.includes(q)))}
-const grid=document.getElementById('heatgrid');for(let i=0;i<371;i++){let d=document.createElement('div');d.className='day';let n=(i*17+Math.floor(i/9)*7)%29;let l=n<23?0:n<25?1:n<27?2:n<28?3:4;if(i>360)l=0;if([364,365,366,367,368,369,370].includes(i))l=[1,2,2,3,3,4,1][i-364];d.dataset.level=l;d.title=l?'Coding activity · '+l+' contributions':'No contributions';grid.appendChild(d)}
-const canvas=document.getElementById('field'),ctx=canvas.getContext('2d');let pts=[],w,h,m={x:-1e3,y:-1e3};function resize(){let r=canvas.getBoundingClientRect();w=canvas.width=r.width*devicePixelRatio;h=canvas.height=r.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=r.width;h=r.height;pts=[];for(let y=0;y<h+1;y+=34)for(let x=0;x<w+1;x+=34)pts.push({x:x+(Math.random()-.5)*14,y:y+(Math.random()-.5)*14})}canvas.addEventListener('mousemove',e=>{let r=canvas.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}});canvas.addEventListener('mouseleave',()=>m={x:-1e3,y:-1e3});function draw(){ctx.clearRect(0,0,w,h);let dark=root.dataset.theme==='dark';ctx.strokeStyle=dark?'rgba(178,164,218,.15)':'rgba(75,70,94,.13)';ctx.lineWidth=.7;for(let i=0;i<pts.length;i++){let p=pts[i],near=[];for(let j=i+1;j<pts.length;j++){let q=pts[j],dx=p.x-q.x,dy=p.y-q.y;if(dx*dx+dy*dy<1450)near.push(q)}near.slice(0,5).forEach(q=>{ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()});let dx=p.x-m.x,dy=p.y-m.y,dist=Math.hypot(dx,dy);ctx.fillStyle=dist<150?'rgba(160,203,67,.75)':dark?'rgba(178,164,218,.35)':'rgba(110,105,125,.34)';ctx.beginPath();ctx.arc(p.x,p.y,dist<150?1.8:1,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}resize();window.addEventListener('resize',resize);draw()})();
+(()=> {
+  const root=document.documentElement,themeButton=document.getElementById('theme');
+  try{const saved=localStorage.getItem('nk-theme');if(saved)root.dataset.theme=saved}catch(e){}
+  const syncTheme=()=>themeButton.textContent=root.dataset.theme==='dark'?'☼':'☾';
+  syncTheme();
+  themeButton.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('nk-theme',root.dataset.theme)}catch(e){}syncTheme()});
+  const parseDate=value=>{
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return null;
+    const [y,m,d]=value.split('-').map(Number),date=new Date(y,m-1,d);
+    return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d?date:null;
+  };
+  const dateKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+  const renderPractice=payload=>{
+    const solves=Array.isArray(payload)?payload:(Array.isArray(payload.solves)?payload.solves:[]),byDate=new Map();
+    solves.forEach(item=>{const date=parseDate(item.date);if(!date)return;const key=dateKey(date);if(!byDate.has(key))byDate.set(key,[]);byDate.get(key).push(item)});
+    const dates=[...byDate.keys()].sort(),today=new Date();today.setHours(0,0,0,0);
+    const todayKey=dateKey(today),yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);
+    let cursor=byDate.has(todayKey)?today:new Date(yesterday),current=0;
+    while(byDate.has(dateKey(cursor))){current++;cursor.setDate(cursor.getDate()-1)}
+    let longest=0,run=0,previous=null;
+    dates.forEach(key=>{const d=parseDate(key);if(previous){const next=new Date(previous);next.setDate(next.getDate()+1);run=dateKey(next)===key?run+1:1}else run=1;longest=Math.max(longest,run);previous=d});
+    const monthCount=solves.filter(item=>{const d=parseDate(item.date);return d&&d.getFullYear()===today.getFullYear()&&d.getMonth()===today.getMonth()}).length;
+    document.getElementById('day-streak').textContent=current;
+    document.getElementById('longest-streak').textContent=longest;
+    document.getElementById('problems-solved').textContent=solves.filter(x=>parseDate(x.date)).length;
+    document.getElementById('this-month').textContent=monthCount;
+    const year=today.getFullYear(),first=new Date(year,0,1),start=new Date(year,0,1-first.getDay()),grid=document.getElementById('heatgrid');
+    grid.replaceChildren();
+    for(let i=0;i<371;i++){
+      const d=new Date(start);d.setDate(start.getDate()+i);
+      const key=dateKey(d),items=byDate.get(key)||[],cell=document.createElement('div'),count=items.length;
+      cell.className='day';cell.dataset.level=count===0?'0':count===1?'1':count===2?'2':count<=4?'3':'4';
+      const titles=items.map(x=>x.title||'Untitled problem');
+      const label=count?key+' · '+count+' solved · '+titles.join(', '):key+' · No problems recorded';
+      cell.title=label;cell.setAttribute('aria-label',label);
+      if(d.getFullYear()!==year)cell.style.visibility='hidden';
+      grid.appendChild(cell);
+    }
+  };
+  fetch('./data/daily-practice.json').then(r=>{if(!r.ok)throw new Error('Missing data');return r.json()}).then(renderPractice).catch(()=>renderPractice({solves:[]}));
+  const canvas=document.getElementById('field');if(!canvas)return;
+  const ctx=canvas.getContext('2d');let points=[],width=0,height=0,pointer={x:-1000,y:-1000},masses=[];
+  const resize=()=>{
+    const rect=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1;
+    canvas.width=Math.max(1,Math.round(rect.width*ratio));canvas.height=Math.max(1,Math.round(rect.height*ratio));
+    ctx.setTransform(ratio,0,0,ratio,0,0);width=rect.width;height=rect.height;points=[];
+    for(let y=0;y<=height+34;y+=34)for(let x=0;x<=width+34;x+=34)points.push({x:x+(Math.random()-.5)*13,y:y+(Math.random()-.5)*13});
+  };
+  canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top}});
+  canvas.addEventListener('pointerleave',()=>pointer={x:-1000,y:-1000});
+  canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();masses.push({x:e.clientX-r.left,y:e.clientY-r.top});if(masses.length>12)masses.shift()});
+  const displaced=(p,time)=>{
+    let y=p.y,dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
+    if(dist<190)y+=Math.sin(dist*.045)*Math.exp(-dist/105)*17;
+    masses.forEach(m=>{const r=Math.hypot(p.x-m.x,p.y-m.y);y+=-23*Math.exp(-(r*r)/(2*90*90))+Math.sin(r*.055-time*.00035)*Math.exp(-r/150)*4});
+    return{x:p.x,y};
+  };
+  const draw=time=>{
+    ctx.clearRect(0,0,width,height);const dark=root.dataset.theme==='dark';
+    ctx.strokeStyle=dark?'rgba(178,164,218,.19)':'rgba(75,70,94,.17)';ctx.lineWidth=.75;
+    const moved=points.map(p=>displaced(p,time));
+    for(let i=0;i<points.length;i++){
+      const p=moved[i],base=points[i];
+      for(let j=i+1;j<points.length;j++){const q0=points[j],dx=base.x-q0.x,dy=base.y-q0.y;if(dx*dx+dy*dy<1450){const q=moved[j];ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+      const distance=Math.hypot(base.x-pointer.x,base.y-pointer.y);
+      ctx.fillStyle=distance<155?'rgba(160,203,67,.9)':dark?'rgba(178,164,218,.42)':'rgba(110,105,125,.4)';
+      ctx.beginPath();ctx.arc(p.x,p.y,distance<155?1.8:1.1,0,Math.PI*2);ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  };
+  resize();window.addEventListener('resize',resize);requestAnimationFrame(draw);
+})();
 </script></body></html>
